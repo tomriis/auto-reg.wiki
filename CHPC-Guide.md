@@ -1,4 +1,4 @@
-Simple walkthrough of the four steps needed to run software on the Center for High Performance Computing nodes: Getting an account, Logging into CHPC, downloading software and transferring data into your environment, and running your intended software programs as a job on a CHPC cluster.
+Short walkthrough of the four steps needed to run software on the Center for High Performance Computing nodes: Getting an account, Logging into CHPC, downloading software and transferring data into your environment, and running your intended software programs as a job on a CHPC cluster.
 
 The goal is to list on a single page the necessary info for each step and the corresponding shell commands to copy and paste. 
 
