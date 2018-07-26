@@ -18,7 +18,7 @@ ssh (secure shell) into a computing cluster using your uNID (Windows computers m
 * The **-X** flag enables the use of X11 for graphical applications.
 * **kingspeak.chpc.utah.edu** can be replaced with any other cluster hostname i.e. ember.chpc.utah.edu, notchpeak.chpc.utah.edu, etc.
 ***
-[video tutorial](https://www.youtube.com/watch?v=hP2GDWCTKg4) [chpc's documentation](https://www.chpc.utah.edu/documentation/software/ssh.php)
+[video tutorial](https://www.youtube.com/watch?v=hP2GDWCTKg4)
 ### 3. Downloading your Software and Data
  
 ### 4. Running Jobs on CHPC
