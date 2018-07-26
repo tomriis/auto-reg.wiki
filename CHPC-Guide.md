@@ -11,15 +11,16 @@ The goal is to list on a single page the necessary info for each step and the co
 [chpc's documentation](https://www.chpc.utah.edu/userservices/accounts.php) 
 
 ### 2. Logging into CHPC
-ssh (secure shell) into a computing cluster using your uNID name (Windows computers must first install ssh)
+ssh (secure shell) into a computing cluster using your uNID (Windows computers must first install ssh)
 
 `ssh -X u1209452@kingspeak.chpc.utah.edu`
 
 * The **-X** flag enables the use of X11 for graphical applications.
-* kingspeak.chpc.utah.edu can be replaced with any other cluster i.e. ember.chpc.utah.edu, notchpeak.chpc.utah.edu, etc.
+* **kingspeak.chpc.utah.edu** can be replaced with any other cluster hostname i.e. ember.chpc.utah.edu, notchpeak.chpc.utah.edu, etc.
 ***
-[video tutorial](https://www.youtube.com/watch?v=hP2GDWCTKg4)
-### 3. Downloading your Software and Data 
+[video tutorial](https://www.youtube.com/watch?v=hP2GDWCTKg4) [chpc's documentation](https://www.chpc.utah.edu/documentation/software/ssh.php)
+### 3. Downloading your Software and Data
+ 
 ### 4. Running Jobs on CHPC
  
 
