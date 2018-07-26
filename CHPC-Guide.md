@@ -11,7 +11,8 @@ The goal is to list on a single page the necessary info for each step and the co
 [chpc's documentation](https://www.chpc.utah.edu/userservices/accounts.php) 
 
 ### 2. Logging into CHPC
-ssh into a cluster using your user name (Windows computers must first install ssh)
+ssh into a cluster using your uNID name (Windows computers must first install ssh)
+
 `ssh -X u1209452@chpc.utah.edu`
 
 the **-X** flag enables the use of X11 for graphical applications.
