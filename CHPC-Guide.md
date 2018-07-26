@@ -11,7 +11,7 @@ The goal is to list on a single page the necessary info for each step and the co
 [chpc's documentation](https://www.chpc.utah.edu/userservices/accounts.php) 
 
 ### 2. Logging into CHPC
-ssh (secure shell) into a computing cluster using your uNID (Windows computers must first install ssh)
+_ssh_ (secure shell) into a computing cluster using your uNID (Windows computers must first install ssh)
 
 `ssh -X u1209452@kingspeak.chpc.utah.edu`
 
@@ -20,21 +20,22 @@ ssh (secure shell) into a computing cluster using your uNID (Windows computers m
 ***
 [video tutorial](https://www.youtube.com/watch?v=hP2GDWCTKg4)
 ### 3. Downloading your Software and Data
-Data Transfers: Use rsync for medium sized data transfers. (Windows may be limited to Graphical file transfers such as WinSCP and Cyberduck)
+**Data Transfers:** Use _rsync_ for medium sized data transfers. (Windows may be limited to Graphical file transfers such as _WinSCP_ and _Cyberduck_)
 
-**File:**
+`rsync [OPTIONS] SOURCE [USER@]HOST:DEST`
+
+_File:_
 
 `rsync -hacvzP ~/Documents/file.nii u1209452@kingspeak.chpc.utah.edu:~/Path/To/File/file_renamed.nii`
 
-**Directory:**
+_Directory:_
 
-`rsync -hacvzP ~/Documents/file_directory/ u1209452@kingspeak.chpc.utah.edu:~/Path/To/File_Directory/`
+`rsync -hacvzP ~/Documents/data/ u1209452@kingspeak.chpc.utah.edu:~/Path/To/File_Directory/`
 
-* **-hacvzP** are the individual rsync flags h,a,c,v,z,P. These simply give useful output to the user.
-* **u1209452@kingspeak.chpc.utah.edu:~/Path/To/File/** is the destination where you want to copy the file.nii. 
+* **-hacvzP** are the individual _rsync_ flags h,a,c,v,z,P. These simply give useful output to the user.
+* **u1209452@kingspeak.chpc.utah.edu:~/Path/To/File/** is the destination where you want to copy the source file.nii. ~/Path/To/File is a location you set up in your account's directory structure; the directory structure is constant across the various clusters. Thus, if you copy a file to kingspeak you can access it on ember, notchpeak, and all other clusters.
 
-~/Path/To/File is a location you set up in your account's directory structure; the directory structure is constant across the various clusters. Thus, if you copy a file to kingspeak you can access it on ember, notchpeak, and all other clusters.
-Software Setup:
+**Software Setup:**
  
 ### 4. Running Jobs on CHPC
  
