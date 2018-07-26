@@ -5,10 +5,13 @@ The goal is to list on a single page the necessary info for each step and the co
 ### 1. Getting an Account
 *  Complete the CHPC account Application ([fill out form here](https://www.chpc.utah.edu/role/user/account_request.php)
 *  Wait for approval by your PI or staff member at CHPC
-[CHPC's documentation](https://www.chpc.utah.edu/userservices/accounts.php) 
+
+***
+
+[chpc's documentation](https://www.chpc.utah.edu/userservices/accounts.php) 
 
 2. ### Logging into CHPC
-bfs
+  bfs
 ### 3. Downloading your Software and Data 
 ### 4. Running Jobs on CHPC
  
