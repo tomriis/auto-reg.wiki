@@ -21,14 +21,19 @@ ssh (secure shell) into a computing cluster using your uNID (Windows computers m
 [video tutorial](https://www.youtube.com/watch?v=hP2GDWCTKg4)
 ### 3. Downloading your Software and Data
 Data Transfers: Use rsync for medium sized data transfers. (Windows may be limited to Graphical file transfers such as WinSCP and Cyberduck)
+
 **File:**
+
 `rsync -hacvzP ~/Documents/file.nii u1209452@kingspeak.chpc.utah.edu:~/Path/To/File/file_renamed.nii`
 
 **Directory:**
+
 `rsync -hacvzP ~/Documents/file_directory/ u1209452@kingspeak.chpc.utah.edu:~/Path/To/File_Directory/`
 
 * **-hacvzP** are the individual rsync flags h,a,c,v,z,P. These simply give useful output to the user.
-* **u1209452@kingspeak.chpc.utah.edu:~/Path/To/File/** is the destination where you want to copy the file.nii. ~/Path/To/File is a location you set up in your account's directory structure; the directory structure is constant across the various clusters. Thus, if you copy a file to kingspeak you can access it on ember, notchpeak, and all other clusters.
+* **u1209452@kingspeak.chpc.utah.edu:~/Path/To/File/** is the destination where you want to copy the file.nii. 
+
+~/Path/To/File is a location you set up in your account's directory structure; the directory structure is constant across the various clusters. Thus, if you copy a file to kingspeak you can access it on ember, notchpeak, and all other clusters.
 Software Setup:
  
 ### 4. Running Jobs on CHPC
