@@ -26,11 +26,11 @@ _ssh_ (secure shell) into a computing cluster using your uNID (Windows computers
 
 _File:_
 
-    `rsync -hacvzP ~/Documents/file.nii u1209452@kingspeak.chpc.utah.edu:~/Path/To/File/file_renamed.nii`
+   `rsync -hacvzP ~/Documents/file.nii u1209452@kingspeak.chpc.utah.edu:~/Path/To/File/file_renamed.nii`
 
 _Directory:_
 
-    `rsync -hacvzP ~/Documents/data/ u1209452@kingspeak.chpc.utah.edu:~/Path/To/File_Directory/`
+    rsync -hacvzP ~/Documents/data/ u1209452@kingspeak.chpc.utah.edu:~/Path/To/File_Directory/
 
 * **-hacvzP** are the individual _rsync_ flags h,a,c,v,z,P. These simply give useful output to the user.
 * **~/Path/To/File/** is the destination where you want to copy the source file.nii. ~/Path/To/File is a location you set up in your account's directory structure; the directory structure is constant across the various clusters. Thus, if you copy a file to kingspeak you can access it on ember, notchpeak, and all other clusters.
@@ -41,7 +41,7 @@ _Directory:_
 **Software:**
 Software from the internet can be installed using standard protocols like _wget_ and _git clone_.
 
-Alternatively CHPC has a utility called _Modules_ which allows popular software packages like MATLAB, gcc, anaconda to be loaded onto the computing clusters. 
+Alternatively CHPC has a utility called _Modules_ which allows popular software packages like MATLAB, gcc, anaconda to be immediately placed onto the computing clusters. 
 
 _Modules_ has two main commands:
 
