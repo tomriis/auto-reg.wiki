@@ -26,7 +26,7 @@ _ssh_ (secure shell) into a computing cluster using your uNID (Windows computers
 
 _File:_
 
-   `rsync -hacvzP ~/Documents/file.nii u1209452@kingspeak.chpc.utah.edu:~/Path/To/File/file_renamed.nii`
+`rsync -hacvzP ~/Documents/file.nii u1209452@kingspeak.chpc.utah.edu:~/Path/To/File/file_renamed.nii`
 
 _Directory:_
 
