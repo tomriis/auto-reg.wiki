@@ -106,11 +106,34 @@ Now any command you type will use the computing resources you allocated in the `
 [video slurm basics](https://www.youtube.com/watch?v=49DzPT9HFJM), [video slurm interactive jobs](https://www.youtube.com/watch?v=U2Bpg4sZ8Xg)
 #### Batch
 
-Below is an template for batch script. It allocates the resources with the same flags as the interactive job, however they are just written into the script and called with the #SBATCH directives.
+Below is a template for a batch script. It allocates the resources with the same flags as the interactive job, however they are just written into the script and called with the #SBATCH directives. The program is run with either `mpirun` or alternatively `srun` commands. Any environment setup can be done before or after the run command is executed.
 
-dfd
-off
+    #!/bin/bash
+    #SBATCH --time=5:00:00
+    #SBATCH --ntasks=32
+    #SBATCH --account=owner-guest
+    #SBATCH --partition=ember-guest
+    #SBATCH -o outfield_%j.out      #name of the stdout, using the job number (%j)
+    
+    # set data and working directories
+    setenv WORKDIR $HOME/mydata
+    setenv SCRDIR /scratch/kingspeak/serial/UNID/myscratch
+    mkdir -p $SCRDIR
+    cp -r $WORKDIR/* $SCRDIR
+    cd $SCRDIR
 
+    # load appropriate modules
+    module load intel impi 
+
+    # run the program
+    mpirun -np $SLURM_NTASKS my_program > my_program.out #-np flag gives number of processes
+    #alternatively to mpirun you can use srun 
+    #i.e. srun my_program > my_program.out
+
+    #copy data from scratch to home directory if needed
+
+    #clean up environment
+    rm -rf $SCRDIR
 
 ***
 
