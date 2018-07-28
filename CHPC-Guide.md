@@ -106,11 +106,12 @@ Now any command you type will use the computing resources you allocated in the `
 [video slurm basics](https://www.youtube.com/watch?v=49DzPT9HFJM), [video slurm interactive jobs](https://www.youtube.com/watch?v=U2Bpg4sZ8Xg)
 #### Batch
 
-Below is a template for a batch script. It allocates the resources with the same flags as the interactive job, however they are just written into the script and called with the #SBATCH directives. The program is run with either `mpirun` or alternatively `srun` commands. Any environment setup can be done before or after the run command is executed.
+Below is a template for a batch script. It allocates the resources with the same flags as the interactive job, however they are just written into the script and called with the #SBATCH directives. Any environment setup can be done before or after the run command is executed.
 
     #!/bin/bash
     #SBATCH --time=5:00:00
     #SBATCH --ntasks=32
+    #SBATCH --nodes=2
     #SBATCH --account=owner-guest
     #SBATCH --partition=ember-guest
     #SBATCH -o outfield_%j.out      #name of the stdout, using the job number (%j)
@@ -129,6 +130,8 @@ Below is a template for a batch script. It allocates the resources with the same
     mpirun -np $SLURM_NTASKS my_program > my_program.out #-np flag gives number of processes
     #alternatively to mpirun you can use srun 
     #i.e. srun my_program > my_program.out
+    # OR run program directly 
+    # python python_file.py > my_program.out
 
     #copy data from scratch to home directory if needed
 
@@ -137,5 +140,15 @@ Below is a template for a batch script. It allocates the resources with the same
 
 ***
 
-[chpc's slurm documentation](https://www.chpc.utah.edu/documentation/software/slurm.php), [video slurm batch jobs](https://www.youtube.com/watch?v=LRJMQO7Ercw&t=167s)
+Run your batch script (for example myscript.slurm) with _sbatch_
+
+`sbatch myscript.slurm`
+
+Check on the status of your job with _squeue_
+
+`squeue -u 1209452` 
+
+***
+
+[chpc's slurm documentation](https://www.chpc.utah.edu/documentation/software/slurm.php), [video slurm batch jobs](https://www.youtube.com/watch?v=LRJMQO7Ercw&t=167s), [HelloWorld slurm example](https://www.chpc.utah.edu/documentation/guides/HelloWorldMPI.php) 
  
