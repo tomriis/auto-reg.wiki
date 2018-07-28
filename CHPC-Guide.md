@@ -44,7 +44,7 @@ Software from the internet can be installed using standard protocols like **wget
 
 Alternatively CHPC has a utility called **Modules** which allows popular software packages like MATLAB, gcc, anaconda, and much more to be immediately placed onto the computing clusters. 
 
-* Set up modules on your system by copy and pasting the lines below. This is a one time step that configures the module environment.
+* After logging in, set up modules on your system by copy and pasting the lines below into the terminal. This is a one time step that configures the module environment.
 
     `cp /uufs/chpc.utah.edu/sys/modulefiles/templates/bashrc ~/.bashrc`
     
@@ -61,13 +61,13 @@ Alternatively CHPC has a utility called **Modules** which allows popular softwar
 
     `module spider` allows you to search for a software package to load and gives instructions for how to load it. Simply follow module spider with an approximation of the desired software's name i.e. 'module spider matl' will find matlab and instruct you of the full name to load it. 
 
-the video below gives a 10 minute example of using the `module` command to add software to your environment.
+The video below gives a 10 minute example of using the `module` command to add software to your environment.
 
 ***
 [chpc's documentation](https://www.chpc.utah.edu/documentation/software/modules.php), [video tutorial](https://www.youtube.com/watch?v=Cu6C5lNLDAY&feature=youtu.be)
 
 #### Customize Environment:
-If you want to customize your environment it is heavily recommended that you edit .custom.sh instead of .bashrc or .bash_profile. The .custom.sh script will be run automatically when login. 
+If you want to customize your environment it is heavily recommended that you edit .custom.sh instead of .bashrc or .bash_profile. The .custom.sh script will be run automatically when you login. 
 
 * Set up the default CHPC environment from which you can modify by copy and pasting this lines in your terminal:
 
@@ -88,8 +88,9 @@ To start an interactive job:
     srun --time=2:00:00 --account=owner-guest --partition=ember-guest --nodes=2 --ntasks=32 --pty /bin/bash -l
 
 * **--time** The time you allot for a session (hours:minutes:seconds). Recommended to run only for 1-4 hours.
-* **--nodes** recommended 1-2, 3-4 at most
-* **--pty** sets up the type of shell you would like to run the interactive job in
+* **--nodes** number of cluster nodes, recommended 1-2, 3-4 at most
+* **--ntasks** number of MPI tasks
+* **--pty** sets up the type of shell you would like to run the interactive job in (bash or tcsh)
 * **--account** is an access group that gives you access to resources on the cluster
 * **--partition**  is a logical unit which breaks up the cluster into groups based on the qualities or traits of different nodes.
 
@@ -116,27 +117,21 @@ Below is a template for a batch script. It allocates the resources with the same
     #SBATCH --partition=ember-guest
     #SBATCH -o outfield_%j.out      #name of the stdout, using the job number (%j)
     
-    # set data and working directories
-    setenv WORKDIR $HOME/mydata
-    setenv SCRDIR /scratch/kingspeak/serial/UNID/myscratch
-    mkdir -p $SCRDIR
-    cp -r $WORKDIR/* $SCRDIR
-    cd $SCRDIR
+    # set data and working directories here, recommended to use a scratch directory (see docs)
 
     # load appropriate modules
     module load intel impi 
 
     # run the program
     mpirun -np $SLURM_NTASKS my_program > my_program.out #-np flag gives number of processes
+    
     #alternatively to mpirun you can use srun 
-    #i.e. srun my_program > my_program.out
-    # OR run program directly 
-    # python python_file.py > my_program.out
+    # i.e. srun my_program > my_program.out
+    # OR run a program directly
+    # i.e. python python_file.py > my_program.out
 
     #copy data from scratch to home directory if needed
 
-    #clean up environment
-    rm -rf $SCRDIR
 
 ***
 
