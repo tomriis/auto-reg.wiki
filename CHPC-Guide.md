@@ -1,4 +1,4 @@
-Short walkthrough of the four steps needed to run software on the Center for High Performance Computing nodes: Getting an account, Logging into CHPC, downloading software and transferring data into your environment, and running your intended software programs as a job on a CHPC cluster.
+Simple walkthrough of the four steps needed to run software on the Center for High Performance Computing nodes: Getting an account, Logging into CHPC, downloading software and transferring data into your environment, and running your intended software programs as a job on a CHPC cluster.
 
 The goal is to list on a single page the necessary info for each step and the corresponding shell commands to copy and paste. 
 
@@ -20,7 +20,8 @@ _ssh_ (secure shell) into a computing cluster using your uNID (Windows computers
 ***
 [video tutorial](https://www.youtube.com/watch?v=hP2GDWCTKg4)
 ### 3. Downloading your Software and Data
-**Data:** Use _rsync_ for medium sized data transfers. (Windows may be limited to Graphical file transfers such as _WinSCP_ and _Cyberduck_, all three are discussed in video tutorial below)
+#### Data: 
+Use **rsync** for medium sized data transfers. (Windows may be limited to Graphical file transfers such as _WinSCP_ and _Cyberduck_, all three are discussed in video tutorial below)
 
 `rsync [OPTIONS] SOURCE USER@HOST:DEST`
 
@@ -38,26 +39,80 @@ _Directory:_
 ***
 [video tutorial](https://www.youtube.com/watch?v=C7gQLktUCSY&feature=youtu.be)
 
-**Software:**
-Software from the internet can be installed using standard protocols like _wget_ and _git clone_.
+#### Software:
+Software from the internet can be installed using standard protocols like **wget** and **git clone**.
 
-Alternatively CHPC has a utility called _Modules_ which allows popular software packages like MATLAB, gcc, anaconda to be immediately placed onto the computing clusters. 
+Alternatively CHPC has a utility called **Modules** which allows popular software packages like MATLAB, gcc, anaconda, and much more to be immediately placed onto the computing clusters. 
 
-_Modules_ has two main commands:
+* Set up modules on your system by copy and pasting the lines below. This is a one time step that configures the module environment.
 
-the video below gives a 10 minute example of using _Modules_ to add software to your environment.
+    `cp /uufs/chpc.utah.edu/sys/modulefiles/templates/bashrc ~/.bashrc`
+    
+    `cp /uufs/chpc.utah.edu/sys/modulefiles/templates/tcshrc ~/.tcshrc`
+
+
+* Modules has four main commands:
+
+    `module avail` will show you what software you can immediately load
+
+    `module load matlab` will immediately load the given software name (in this example matlab but could be gcc, python, etc.)
+
+    `module list` shows what packages you already have installed
+
+    `module spider` allows you to search for a software package to load and gives instructions for how to load it. Simply follow module spider with an approximation of the desired software's name i.e. 'module spider matl' will find matlab and instruct you of the full name to load it. 
+
+the video below gives a 10 minute example of using the `module` command to add software to your environment.
 
 ***
 [chpc's documentation](https://www.chpc.utah.edu/documentation/software/modules.php), [video tutorial](https://www.youtube.com/watch?v=Cu6C5lNLDAY&feature=youtu.be)
 
+#### Customize Environment:
+If you want to customize your environment it is heavily recommended that you edit .custom.sh instead of .bashrc or .bash_profile. The .custom.sh script will be run automatically when login. 
 
-**Customize Environment:**
-To customize your environment it is heavily recommended that you edit .custom.sh instead of .bashrc or .bash_profile. .custom.sh will be run automatically at each login. 
+* Set up the default CHPC environment from which you can modify by copy and pasting this lines in your terminal:
 
+    `cp /uufs/chpc.utah.edu/sys/modulefiles/templates/custom.sh ~/.custom.sh`
+    
+
+    `cp /uufs/chpc.utah.edu/sys/modulefiles/templates/custom.csh ~/.custom.csh`
  
 ### 4. Running Jobs on CHPC
  
+There are two ways to run a software program on the CHPC resources: _interactive_ and _batch_.
+* **Interactive** simply gives you console access on CHPC compute nodes. It sets up a terminal in which the operations you run in the terminal use the CHPC resources. 
+* **Batch** is running a script that 1) Specifies CHPC resources to use 2) Configures the environment 3) Runs your software program with the specified resources. The batch script is run with the command `sbatch` after which the CHPC resources are allocated and used to run the commands in the script.
+  
+#### Interactive
+To start an interactive job:
 
+    srun --time=2:00:00 --account=owner-guest --partition=ember-guest --nodes=2 --ntasks=32 --pty /bin/bash -l
+
+* **--time** The time you allot for a session (hours:minutes:seconds). Recommended to run only for 1-4 hours.
+* **--nodes** recommended 1-2, 3-4 at most
+* **--pty** sets up the type of shell you would like to run the interactive job in
+* **--account** is an access group that gives you access to resources on the cluster
+* **--partition**  is a logical unit which breaks up the cluster into groups based on the qualities or traits of different nodes.
+
+Once this runs you are allocated the resources and switched to a different terminal which you can see on the command line. For example:
+
+   `[u1209452@ember2:]$ srun --time: 2:00:00 ...`
  
+   `[u1209452@em037:]$`
 
+Now any command you type will use the computing resources you allocated in the `srun` command. Use the command `exit` at anytime to quit the session and release the CHPC resources.
+
+***
+
+[video slurm basics](https://www.youtube.com/watch?v=49DzPT9HFJM), [video slurm interactive jobs](https://www.youtube.com/watch?v=U2Bpg4sZ8Xg)
+#### Batch
+
+Below is an template for batch script. It allocates the resources with the same flags as the interactive job, however they are just written into the script and called with the #SBATCH directives.
+
+dfd
+off
+
+
+***
+
+[chpc's slurm documentation](https://www.chpc.utah.edu/documentation/software/slurm.php), [video slurm batch jobs](https://www.youtube.com/watch?v=LRJMQO7Ercw&t=167s)
  
