@@ -41,7 +41,7 @@ We applied two separate methods to measure the accuracy of CT/MRI coregistration
 #### Table 3: Pairwise distance
 ![Pairwise Distance](https://github.com/tomriis/auto-reg/blob/master/figures/Table2dist.png) 
 #### Sorensen-Dice
-
+![Sorensen-Dice](https://github.com/tomriis/auto-reg/blob/master/figures/SorensenDiceBoxplot.png)
 #### Improvements
 
 The Sorensen-Dice method could be improved by creating a better MRI skull mask. 
