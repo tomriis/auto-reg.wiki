@@ -37,9 +37,13 @@ We applied two separate methods to measure the accuracy of CT/MRI coregistration
 #### Pairwise Difference
 
 #### Table 2: Pairwise difference
-![Pairwise diff](https://github.com/tomriis/auto-reg/blob/master/figures/Table1diff.png)
+
+<img src="https://github.com/tomriis/auto-reg/blob/master/figures/Table1diff.png" width=600 />
+
 #### Table 3: Pairwise distance
-![Pairwise Distance](https://github.com/tomriis/auto-reg/blob/master/figures/Table2dist.png) 
+
+<img src="https://github.com/tomriis/auto-reg/blob/master/figures/Table2dist.png" width=600 />
+
 #### Sorensen-Dice
 ![Sorensen-Dice](https://github.com/tomriis/auto-reg/blob/master/figures/SorensenDiceBoxplot.png)
 #### Improvements
