@@ -3,7 +3,8 @@ To automatically locate what region of the brain an implanted electrode is in, a
 
 
 This repository focuses on the accuracy of registering a postoperative CT to a preoperative MRI. Various software platforms, including the ones in our study, have been thoroughly evaluated in MRI only registration. Most notably Klein. et al. Neuroimage (2009) evaluates 14 registration algorithms and provides robust metrics for judging the accuracy of each registration. For CT to MRI registration, metrics for assessing accuracy of coregistration is more difficult however previously used methods are shown in the table below.
-![Registration Methods Table](https://ibb.co/dFuUAp)
+
+![Registration Methods Table](https:\\ibb.co\dFuUAp)
 
   
 
