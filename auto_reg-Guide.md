@@ -61,8 +61,6 @@ To calculate pairwise difference we run all coregistrations, save the resulting 
 
    One .json file will be generated for each subject containing the difference between all electrodes in that subject between each software. The .json files keys are `ants_minus_bspline, flirt_minus_spm, etc.` A final .json file will be generated in the parent directory (or any chosen directory) containing all the differences in the patient .json files concatenated together. The function returns the contents of this file.
 
-
-
 The results for the seven patients are shown below for both difference and distance between each electrode for each software platform. In total, 696 electrode contacts were labeled and compared across the seven subjects.
 
 #### Table 2: Pairwise difference in electrode locations (mm). Columns minus rows.
@@ -72,6 +70,9 @@ The results for the seven patients are shown below for both difference and dista
 #### Table 3: Pairwise distance in electrode locations (mm). Columns minus rows.
 
 <img src="https://github.com/tomriis/auto-reg/blob/master/figures/Table2dist.png" width=600 />
+
+
+
 
 #### Sorensen-Dice
 Sorensen-Dice metric counts the number of intersecting points between a mask of the MRI skull and registered CT skull. We first create a mask on the unregistered CT by applying a thresholding function that selects only those pixels with intensities corresponding to the skull. Then we apply the saved coregistrations for each software to the CT skull mask. Lastly, we use the built in Matlab function `dice` to calculate the overlapping pixels in the two images.
@@ -96,7 +97,7 @@ As noted in the example above, we created two types of MRI masks for each subjec
 
 ![Sorensen-Dice](https://github.com/tomriis/auto-reg/blob/master/figures/SorensenDiceBoxplot.png)
 
-#### Improvements
+### Future Tasks
 
 Primarily, the Sorensen-Dice method could be improved by creating better MRI skull masks. The Seg3D mask contains a great deal of noise as bone has a low signal in MRI. In the image, the intensity of the skull closely matches that of empty space so very narrow thresholding regions must be applied. The BET skull surface mask does a great job of accurately outlining the surface of the skull but this mask is obviously limited by being two dimensional.  
 
