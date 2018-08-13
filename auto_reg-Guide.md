@@ -63,7 +63,7 @@ To calculate pairwise difference we run all coregistrations, save the resulting 
 
 
 
-The results for the seven patients are shown below for both difference and distance between each electrode for each software platform.
+The results for the seven patients are shown below for both difference and distance between each electrode for each software platform. In total, 696 electrode contacts were labeled and compared across the seven subjects.
 
 #### Table 2: Pairwise difference in electrode locations (mm). Columns minus rows.
 
@@ -83,25 +83,24 @@ Sorensen-Dice metric counts the number of intersecting points between a mask of 
         m_subjects = Metrics(subjects)
         m_subjects.metric_dice_sorensen(threshold = [500,1500])
 
-**Note** there is no way to apply spm transform the the CT volume and currently BSpline is not supported. For the former, you must apply `threshold_image` directly to the spm registered CT image. For BSpline, applying the saved BSpline transform to the thresholded CT can be done through the Slicer GUI.
+**Note** there is no way to apply the saved SPM transform to the CT volume and currently applying the BSpline transform is not supported in the software. For the former, you must apply `threshold_image` directly to the spm registered CT image. For BSpline, applying the saved BSpline transform to the thresholded CT can be done through the Slicer GUI.
 
-3. 
+3. Apply the MATLAB function `RunDiceSorensen` to the subjects' registered CT mask and any MRI mask created and saved in the subjects `masks` directory
 
-        
-        
-        
-        
+        coefs = RunDiceSorensen(subjects, "T1_skull_mask1.nii.gz")
+        coefs_surface = RunDiceSorensen(subjects, "T1_skull_surf_skull.nii.gz")         
 
-2. Apply the saved transforms to the thresholded unregistered CT.
 
+As noted in the example above, we created two types of MRI masks for each subject. One through Seg3D by thresholding values that corresponded to the MRI skull region. And one automatically through FSL's Brain Extraction Tool. For the latter, it is important to not that the automatically generated mask is only for the surface of the skull. The results are shown in the figure below.
         
-
 
 ![Sorensen-Dice](https://github.com/tomriis/auto-reg/blob/master/figures/SorensenDiceBoxplot.png)
 
 #### Improvements
 
-The Sorensen-Dice method could be improved by creating a better MRI skull mask. 
+Primarily, the Sorensen-Dice method could be improved by creating better MRI skull masks. The Seg3D mask contains a great deal of noise as bone has a low signal in MRI. In the image, the intensity of the skull closely matches that of empty space so very narrow thresholding regions must be applied. The BET skull surface mask does a great job of accurately outlining the surface of the skull but this mask is obviously limited by being two dimensional.  
+
+Going forward, more subjects should be tested to add more significance to the results. Furthermore, adding a metric that uses a ground truth electrode localization (such as postoperative MRI or phantom electrode) could supplement the comparison between various automatic registration techniques.  
 
 
  
