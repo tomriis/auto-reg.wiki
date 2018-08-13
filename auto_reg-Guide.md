@@ -97,7 +97,7 @@ As noted in the example above, we created two types of MRI masks for each subjec
 
 ![Sorensen-Dice](https://github.com/tomriis/auto-reg/blob/master/figures/SorensenDiceBoxplot.png)
 
-### Future Tasks
+### Future Work
 
 Primarily, the Sorensen-Dice method could be improved by creating better MRI skull masks. The Seg3D mask contains a great deal of noise as bone has a low signal in MRI. In the image, the intensity of the skull closely matches that of empty space so very narrow thresholding regions must be applied. The BET skull surface mask does a great job of accurately outlining the surface of the skull but this mask is obviously limited by being two dimensional.  
 
